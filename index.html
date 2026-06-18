@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Easy Macros" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Easy Macros</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --blue: #3B82F6;
+      --blue-light: #EFF6FF;
+      --blue-mid: #BFDBFE;
+      --green: #22C55E;
+      --green-light: #F0FDF4;
+      --amber: #F59E0B;
+      --amber-light: #FFFBEB;
+      --red: #EF4444;
+      --red-light: #FEF2F2;
+      --purple: #8B5CF6;
+      --purple-light: #F5F3FF;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-200: #E5E7EB;
+      --gray-300: #D1D5DB;
+      --gray-400: #9CA3AF;
+      --gray-500: #6B7280;
+      --gray-600: #4B5563;
+      --gray-700: #374151;
+      --gray-800: #1F2937;
+      --gray-900: #111827;
+      --white: #FFFFFF;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+      background: var(--gray-100);
+      color: var(--gray-900);
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      overscroll-behavior: none;
+    }
+
+    /* APP SHELL */
+    #app { display: flex; flex-direction: column; height: 100vh; height: -webkit-fill-available; max-width: 430px; margin: 0 auto; background: var(--gray-100); }
+    #content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding-bottom: 80px; }
+    
+    /* TAB BAR */
+    #tab-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--gray-200);
+      display: flex; padding: 8px 0 env(safe-area-inset-bottom, 8px);
+      z-index: 100;
+    }
+    .tab-btn {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      background: none; border: none; cursor: pointer;
+      font-size: 10px; font-weight: 500; color: var(--gray-400);
+      padding: 4px 0; transition: color 0.15s;
+    }
+    .tab-btn.active { color: var(--blue); }
+    .tab-btn svg { width: 22px; height: 22px; stroke-width: 1.8; }
+
+    /* SCREENS */
+    .screen { display: none; padding: 0; animation: fadeIn 0.15s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* HEADER */
+    .page-header {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 52px 20px 16px;
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .page-title { font-size: 28px; font-weight: 700; color: var(--gray-900); letter-spacing: -0.5px; }
+    .page-subtitle { font-size: 13px; color: var(--gray-500); margin-top: 2px; }
+
+    /* CARDS */
+    .card {
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow); margin: 12px 16px 0;
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; border-bottom: 1px solid var(--gray-100);
+    }
+    .card-title { font-size: 13px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: none; border-radius: var(--radius-md);
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      padding: 12px 20px; transition: all 0.15s;
+      -webkit-font-smoothing: antialiased;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--blue); color: white; }
+    .btn-primary:active { background: #2563EB; }
+    .btn-secondary { background: var(--gray-100); color: var(--gray-700); }
+    .btn-secondary:active { background: var(--gray-200); }
+    .btn-danger { background: var(--red-light); color: var(--red); }
+    .btn-sm { font-size: 13px; padding: 7px 14px; border-radius: var(--radius-sm); }
+    .btn-icon {
+      background: none; border: none; cursor: pointer; padding: 8px;
+      border-radius: var(--radius-sm); color: var(--gray-500);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .btn-icon:active { background: var(--gray-100); }
+    .btn-icon svg { width: 20px; height: 20px; stroke-width: 2; }
+    .btn-add-food {
+      display: flex; align-items: center; gap: 8px;
+      background: none; border: none; cursor: pointer;
+      color: var(--blue); font-size: 14px; font-weight: 500;
+      padding: 10px 16px; width: 100%; text-align: left;
+    }
+    .btn-add-food:active { background: var(--blue-light); }
+    .btn-add-food svg { width: 18px; height: 18px; stroke-width: 2.5; }
+
+    /* FORM */
+    .form-group { padding: 0 16px; margin-bottom: 0; }
+    .form-row { display: flex; gap: 10px; }
+    .form-field { flex: 1; display: flex; flex-direction: column; gap: 5px; padding: 12px 0; border-bottom: 1px solid var(--gray-100); }
+    .form-field:last-child { border-bottom: none; }
+    .form-label { font-size: 12px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em; }
+    .form-input {
+      background: var(--gray-50); border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm); padding: 10px 12px;
+      font-size: 16px; color: var(--gray-900); width: 100%;
+      outline: none; transition: border-color 0.15s;
+      -webkit-appearance: none;
+    }
+    .form-input:focus { border-color: var(--blue); background: var(--white); }
+    .form-hint { font-size: 11px; color: var(--gray-400); }
+
+    /* MACRO COLORS */
+    .macro-protein { color: var(--blue); }
+    .macro-carbs { color: var(--amber); }
+    .macro-fat { color: var(--red); }
+    .bg-protein { background: var(--blue-light); }
+    .bg-carbs { background: var(--amber-light); }
+    .bg-fat { background: var(--red-light); }
+    .bar-protein { background: var(--blue); }
+    .bar-carbs { background: var(--amber); }
+    .bar-fat { background: var(--red); }
+
+    /* PROGRESS RING */
+    .ring-container { display: flex; align-items: center; gap: 16px; padding: 16px; }
+    .ring-svg { flex-shrink: 0; }
+    .ring-info { flex: 1; }
+    .ring-calories { font-size: 30px; font-weight: 700; color: var(--gray-900); line-height: 1; letter-spacing: -1px; }
+    .ring-label { font-size: 13px; color: var(--gray-500); margin-top: 3px; }
+    .ring-remaining { font-size: 12px; margin-top: 8px; font-weight: 500; }
+
+    /* MACRO BARS */
+    .macro-bars { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .macro-bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .macro-bar-header { display: flex; justify-content: space-between; align-items: baseline; }
+    .macro-bar-name { font-size: 13px; font-weight: 600; }
+    .macro-bar-values { font-size: 12px; color: var(--gray-500); }
+    .bar-track { height: 6px; background: var(--gray-100); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+    /* MACRO PILLS */
+    .macro-pills { display: flex; gap: 8px; padding: 0 16px 16px; }
+    .macro-pill {
+      flex: 1; border-radius: var(--radius-md); padding: 10px 8px;
+      text-align: center;
+    }
+    .macro-pill-val { font-size: 16px; font-weight: 700; }
+    .macro-pill-lbl { font-size: 10px; font-weight: 500; opacity: 0.7; margin-top: 1px; }
+
+    /* DIARY DATE NAV */
+    .date-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .date-nav-btn {
+      background: var(--gray-100); border: none; border-radius: var(--radius-sm);
+      padding: 8px 14px; font-size: 20px; cursor: pointer; color: var(--gray-700);
+    }
+    .date-nav-btn:active { background: var(--gray-200); }
+    .date-display { text-align: center; }
+    .date-main { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+    .date-day { font-size: 12px; color: var(--gray-500); }
+
+    /* MEAL SECTIONS */
+    .meal-section { margin: 12px 16px 0; }
+    .meal-header-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; background: var(--white);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .meal-name { font-size: 15px; font-weight: 700; color: var(--gray-800); }
+    .meal-cal-badge {
+      font-size: 12px; font-weight: 600; color: var(--gray-500);
+      background: var(--gray-100); padding: 3px 10px; border-radius: 99px;
+    }
+    .meal-foods { background: var(--white); }
+    .meal-food-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 16px; border-bottom: 1px solid var(--gray-50);
+    }
+    .meal-food-item:last-child { border-bottom: none; }
+    .food-item-left { flex: 1; }
+    .food-item-name { font-size: 14px; font-weight: 500; color: var(--gray-800); }
+    .food-item-detail { font-size: 12px; color: var(--gray-400); margin-top: 1px; }
+    .food-item-macros { display: flex; gap: 6px; align-items: center; }
+    .food-item-cal { font-size: 13px; font-weight: 600; color: var(--gray-700); }
+    .food-item-delete {
+      background: none; border: none; cursor: pointer; padding: 6px;
+      color: var(--gray-300); border-radius: var(--radius-sm);
+    }
+    .food-item-delete:active { color: var(--red); background: var(--red-light); }
+    .food-item-delete svg { width: 16px; height: 16px; stroke-width: 2; }
+    .meal-add-row {
+      background: var(--white);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      overflow: hidden;
+    }
+
+    /* FOODS LIST */
+    .search-bar-container { padding: 12px 16px 0; }
+    .search-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 10px 14px; box-shadow: var(--shadow);
+    }
+    .search-bar svg { width: 18px; height: 18px; color: var(--gray-400); stroke-width: 2; flex-shrink: 0; }
+    .search-bar input {
+      flex: 1; border: none; background: none; outline: none;
+      font-size: 15px; color: var(--gray-900);
+    }
+    .search-bar input::placeholder { color: var(--gray-400); }
+    .foods-list { padding: 12px 16px 0; display: flex; flex-direction: column; gap: 8px; }
+    .food-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .food-card-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; cursor: pointer;
+    }
+    .food-card-header:active { background: var(--gray-50); }
+    .food-card-name { font-size: 15px; font-weight: 600; color: var(--gray-900); }
+    .food-card-prep-count { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+    .food-card-chevron { color: var(--gray-300); transition: transform 0.2s; }
+    .food-card-chevron svg { width: 18px; height: 18px; stroke-width: 2.5; }
+    .food-card-chevron.open { transform: rotate(180deg); }
+    .food-preparations { border-top: 1px solid var(--gray-100); }
+    .prep-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 16px; border-bottom: 1px solid var(--gray-50);
+    }
+    .prep-item:last-child { border-bottom: none; }
+    .prep-name { font-size: 13px; font-weight: 500; color: var(--gray-700); }
+    .prep-macros { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+    .prep-actions { display: flex; gap: 4px; }
+    .prep-select-btn {
+      background: var(--blue-light); color: var(--blue);
+      border: none; border-radius: var(--radius-sm);
+      font-size: 12px; font-weight: 600; padding: 5px 10px; cursor: pointer;
+    }
+    .prep-select-btn:active { background: var(--blue-mid); }
+    .food-card-actions {
+      display: flex; gap: 8px; padding: 10px 16px;
+      border-top: 1px solid var(--gray-100); background: var(--gray-50);
+    }
+    .empty-state { text-align: center; padding: 48px 24px; color: var(--gray-400); }
+    .empty-state-icon { font-size: 40px; margin-bottom: 12px; }
+    .empty-state p { font-size: 14px; line-height: 1.5; }
+
+    /* GOALS SCREEN */
+    .goals-section { margin: 16px 16px 0; }
+    .goals-section-title { font-size: 12px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; padding: 0 4px; }
+    .goals-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
+    .goal-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; border-bottom: 1px solid var(--gray-50);
+    }
+    .goal-row:last-child { border-bottom: none; }
+    .goal-row-label { font-size: 15px; color: var(--gray-800); }
+    .goal-row-right { display: flex; align-items: center; gap: 10px; }
+    .goal-value { font-size: 15px; font-weight: 600; color: var(--gray-900); }
+    .goal-unit { font-size: 13px; color: var(--gray-400); }
+    .goal-calories-display {
+      padding: 20px 16px; text-align: center;
+      border-top: 1px solid var(--gray-100);
+    }
+    .goal-calories-number { font-size: 42px; font-weight: 700; color: var(--gray-900); letter-spacing: -2px; line-height: 1; }
+    .goal-calories-label { font-size: 14px; color: var(--gray-500); margin-top: 4px; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 200; display: flex; align-items: flex-end;
+      animation: overlayIn 0.2s ease;
+    }
+    @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal {
+      background: var(--white); border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      width: 100%; max-width: 430px; margin: 0 auto;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+      animation: slideUp 0.25s ease;
+      max-height: 90vh; overflow-y: auto;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .modal-handle { width: 36px; height: 4px; background: var(--gray-200); border-radius: 99px; margin: 12px auto 0; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--gray-100); }
+    .modal-title { font-size: 17px; font-weight: 700; color: var(--gray-900); }
+    .modal-close { background: var(--gray-100); border: none; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; color: var(--gray-600); }
+    .modal-close:active { background: var(--gray-200); }
+    .modal-body { padding: 16px 20px; }
+    .modal-footer { padding: 12px 20px; border-top: 1px solid var(--gray-100); display: flex; gap: 10px; }
+    .modal-footer .btn { flex: 1; justify-content: center; }
+
+    /* WEIGHT INPUT MODAL */
+    .weight-food-name { font-size: 18px; font-weight: 700; color: var(--gray-900); margin-bottom: 2px; }
+    .weight-prep-name { font-size: 14px; color: var(--gray-500); margin-bottom: 20px; }
+    .weight-input-big {
+      width: 100%; text-align: center; font-size: 48px; font-weight: 700;
+      border: none; background: var(--gray-50); border-radius: var(--radius-lg);
+      padding: 16px; color: var(--gray-900); outline: none;
+      border: 2px solid var(--gray-200); letter-spacing: -1px;
+    }
+    .weight-input-big:focus { border-color: var(--blue); }
+    .weight-unit { text-align: center; font-size: 14px; color: var(--gray-400); margin-top: 6px; }
+    .weight-preview { display: flex; justify-content: space-around; margin-top: 16px; padding: 12px; background: var(--gray-50); border-radius: var(--radius-md); }
+    .weight-preview-item { text-align: center; }
+    .weight-preview-val { font-size: 16px; font-weight: 700; }
+    .weight-preview-lbl { font-size: 10px; color: var(--gray-400); margin-top: 2px; text-transform: uppercase; }
+
+    /* PREP FORM in modal */
+    .prep-form-row { margin-bottom: 12px; }
+    .prep-form-label { font-size: 12px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
+    .prep-form-input {
+      width: 100%; background: var(--gray-50); border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm); padding: 10px 12px;
+      font-size: 16px; color: var(--gray-900); outline: none;
+      transition: border-color 0.15s; -webkit-appearance: none;
+    }
+    .prep-form-input:focus { border-color: var(--blue); background: var(--white); }
+    .macro-inputs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .cal-preview { text-align: center; padding: 10px; background: var(--gray-50); border-radius: var(--radius-sm); margin-top: 8px; }
+    .cal-preview-val { font-size: 20px; font-weight: 700; color: var(--gray-900); }
+    .cal-preview-lbl { font-size: 11px; color: var(--gray-400); }
+
+    /* SELECT MODE banner */
+    .select-mode-banner {
+      background: var(--blue); color: white;
+      padding: 10px 16px; font-size: 13px; font-weight: 500;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .select-mode-cancel {
+      background: rgba(255,255,255,0.2); border: none; color: white;
+      border-radius: var(--radius-sm); padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    .section-spacer { height: 12px; }
+
+    /* Notification toast */
+    .toast {
+      position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
+      background: var(--gray-900); color: white; padding: 10px 20px;
+      border-radius: 99px; font-size: 13px; font-weight: 500;
+      z-index: 999; opacity: 0; transition: opacity 0.2s;
+      white-space: nowrap; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Preparation list in food detail */
+    .prep-list-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--gray-100);
+    }
+    .prep-list-item:last-child { border-bottom: none; }
+    .delete-prep-btn {
+      background: none; border: none; cursor: pointer; color: var(--gray-300);
+      padding: 4px; border-radius: 4px;
+    }
+    .delete-prep-btn:active { color: var(--red); background: var(--red-light); }
+    .delete-prep-btn svg { width: 16px; height: 16px; stroke-width: 2; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div id="content">
+
+    <!-- DIARY SCREEN -->
+    <div class="screen active" id="screen-diary">
+      <div class="page-header" style="padding-top: 52px; padding-bottom: 0;">
+        <div style="padding: 0 0 12px;">
+          <div class="page-title">Diary</div>
+        </div>
+        <div class="date-nav" style="margin: 0 -20px; padding: 10px 20px;">
+          <button class="date-nav-btn" onclick="changeDate(-1)">‹</button>
+          <div class="date-display">
+            <div class="date-main" id="date-display-main"></div>
+            <div class="date-day" id="date-display-day"></div>
+          </div>
+          <button class="date-nav-btn" onclick="changeDate(1)">›</button>
+        </div>
+      </div>
+
+      <!-- Summary card -->
+      <div class="card" id="diary-summary">
+        <div class="ring-container">
+          <svg class="ring-svg" width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="33" fill="none" stroke="#F3F4F6" stroke-width="7"/>
+            <circle id="cal-ring" cx="40" cy="40" r="33" fill="none" stroke="#3B82F6" stroke-width="7"
+              stroke-dasharray="207.3" stroke-dashoffset="207.3"
+              stroke-linecap="round" transform="rotate(-90 40 40)"/>
+            <text id="cal-ring-pct" x="40" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#3B82F6"></text>
+          </svg>
+          <div class="ring-info">
+            <div class="ring-calories"><span id="diary-cal-consumed">0</span></div>
+            <div class="ring-label">of <span id="diary-cal-goal">0</span> kcal goal</div>
+            <div class="ring-remaining" id="diary-cal-remaining"></div>
+          </div>
+        </div>
+        <div class="macro-bars">
+          <div class="macro-bar-row">
+            <div class="macro-bar-header">
+              <span class="macro-bar-name macro-protein">Protein</span>
+              <span class="macro-bar-values"><span id="diary-p-consumed">0</span>g / <span id="diary-p-goal">0</span>g</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-protein" id="bar-protein" style="width:0%"></div></div>
+          </div>
+          <div class="macro-bar-row">
+            <div class="macro-bar-header">
+              <span class="macro-bar-name macro-carbs">Carbs</span>
+              <span class="macro-bar-values"><span id="diary-c-consumed">0</span>g / <span id="diary-c-goal">0</span>g</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-carbs" id="bar-carbs" style="width:0%"></div></div>
+          </div>
+          <div class="macro-bar-row">
+            <div class="macro-bar-header">
+              <span class="macro-bar-name macro-fat">Fat</span>
+              <span class="macro-bar-values"><span id="diary-f-consumed">0</span>g / <span id="diary-f-goal">0</span>g</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-fat" id="bar-fat" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meal sections -->
+      <div id="meal-sections"></div>
+      <div class="section-spacer"></div>
+    </div>
+
+    <!-- FOODS SCREEN -->
+    <div class="screen" id="screen-foods">
+      <div class="page-header">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="page-title">Foods</div>
+            <div class="page-subtitle" id="foods-subtitle">Your food library</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openNewFoodModal()" style="margin-top:4px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px;height:16px;stroke-width:2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New food
+          </button>
+        </div>
+      </div>
+      <div id="select-mode-banner" style="display:none;" class="select-mode-banner">
+        <span>Select a food to add to <span id="select-meal-name"></span></span>
+        <button class="select-mode-cancel" onclick="cancelSelectMode()">Cancel</button>
+      </div>
+      <div class="search-bar-container">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="food-search" placeholder="Search foods..." oninput="renderFoods()" />
+        </div>
+      </div>
+      <div class="foods-list" id="foods-list"></div>
+      <div class="section-spacer"></div>
+    </div>
+
+    <!-- GOALS SCREEN -->
+    <div class="screen" id="screen-goals">
+      <div class="page-header">
+        <div class="page-title">Goals</div>
+        <div class="page-subtitle">Daily macro targets</div>
+      </div>
+      <div style="padding: 8px 0;">
+        <div class="goals-section">
+          <div class="goals-section-title">Daily macros</div>
+          <div class="goals-card">
+            <div class="goal-row">
+              <span class="goal-row-label" style="color: var(--blue); font-weight:600;">Protein</span>
+              <div class="goal-row-right">
+                <input type="number" class="form-input" id="goal-protein" style="width:80px; text-align:right; padding: 6px 10px;"
+                  placeholder="0" oninput="saveGoals()" />
+                <span class="goal-unit">g</span>
+              </div>
+            </div>
+            <div class="goal-row">
+              <span class="goal-row-label" style="color: var(--amber); font-weight:600;">Carbs</span>
+              <div class="goal-row-right">
+                <input type="number" class="form-input" id="goal-carbs" style="width:80px; text-align:right; padding: 6px 10px;"
+                  placeholder="0" oninput="saveGoals()" />
+                <span class="goal-unit">g</span>
+              </div>
+            </div>
+            <div class="goal-row">
+              <span class="goal-row-label" style="color: var(--red); font-weight:600;">Fat</span>
+              <div class="goal-row-right">
+                <input type="number" class="form-input" id="goal-fat" style="width:80px; text-align:right; padding: 6px 10px;"
+                  placeholder="0" oninput="saveGoals()" />
+                <span class="goal-unit">g</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="goals-section" style="margin-top:16px;">
+          <div class="goals-section-title">Total calories</div>
+          <div class="goals-card">
+            <div class="goal-calories-display">
+              <div class="goal-calories-number" id="goal-cal-display">0</div>
+              <div class="goal-calories-label">kcal per day</div>
+              <div style="font-size:12px; color:var(--gray-400); margin-top:8px;">Protein×4 + Carbs×4 + Fat×9</div>
+            </div>
+          </div>
+        </div>
+        <div class="goals-section" style="margin-top:16px;">
+          <div class="goals-section-title">Macro split</div>
+          <div class="goals-card" id="goals-split-card" style="padding:16px;">
+            <div id="goals-split-content" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-spacer"></div>
+    </div>
+
+  </div>
+
+  <!-- TAB BAR -->
+  <div id="tab-bar">
+    <button class="tab-btn" id="tab-diary" onclick="switchTab('diary')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Diary
+    </button>
+    <button class="tab-btn" id="tab-foods" onclick="switchTab('foods')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+      Foods
+    </button>
+    <button class="tab-btn" id="tab-goals" onclick="switchTab('goals')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      Goals
+    </button>
+  </div>
+</div>
+
+<!-- MODALS -->
+
+<!-- New/Edit Food Modal -->
+<div id="modal-food" class="modal-overlay" style="display:none;" onclick="closeModalOnOverlay(event,'modal-food')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <span class="modal-title" id="modal-food-title">New food</span>
+      <button class="modal-close" onclick="closeModal('modal-food')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="prep-form-row">
+        <div class="prep-form-label">Food name</div>
+        <input type="text" class="prep-form-input" id="food-name-input" placeholder="e.g. Chicken Breast" />
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin: 16px 0 8px;">
+        <div class="prep-form-label" style="margin-bottom:0;">Preparations</div>
+        <button class="btn btn-secondary btn-sm" onclick="openAddPrepModal()">+ Add preparation</button>
+      </div>
+      <div id="food-preps-list" style="border: 1px solid var(--gray-200); border-radius: var(--radius-md); overflow:hidden; min-height:50px;">
+        <div style="padding:20px; text-align:center; color:var(--gray-400); font-size:13px;">No preparations yet</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-food')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFood()">Save food</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Preparation Modal -->
+<div id="modal-prep" class="modal-overlay" style="display:none;" onclick="closeModalOnOverlay(event,'modal-prep')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <span class="modal-title">Add preparation</span>
+      <button class="modal-close" onclick="closeModal('modal-prep')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="prep-form-row">
+        <div class="prep-form-label">Preparation name</div>
+        <input type="text" class="prep-form-input" id="prep-name-input" placeholder="e.g. Grilled, Boiled, Raw..." />
+      </div>
+      <div class="prep-form-label" style="margin-bottom:6px;">Macros per 100g</div>
+      <div class="macro-inputs-grid">
+        <div>
+          <div class="prep-form-label" style="color:var(--blue);">Protein (g)</div>
+          <input type="number" class="prep-form-input" id="prep-protein-input" placeholder="0" oninput="updatePrepCalPreview()" />
+        </div>
+        <div>
+          <div class="prep-form-label" style="color:var(--amber);">Carbs (g)</div>
+          <input type="number" class="prep-form-input" id="prep-carbs-input" placeholder="0" oninput="updatePrepCalPreview()" />
+        </div>
+        <div>
+          <div class="prep-form-label" style="color:var(--red);">Fat (g)</div>
+          <input type="number" class="prep-form-input" id="prep-fat-input" placeholder="0" oninput="updatePrepCalPreview()" />
+        </div>
+      </div>
+      <div class="cal-preview">
+        <div class="cal-preview-val" id="prep-cal-preview">0 kcal</div>
+        <div class="cal-preview-lbl">per 100g</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-prep')">Cancel</button>
+      <button class="btn btn-primary" onclick="addPreparation()">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- Weight Entry Modal -->
+<div id="modal-weight" class="modal-overlay" style="display:none;" onclick="closeModalOnOverlay(event,'modal-weight')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <span class="modal-title">Add to diary</span>
+      <button class="modal-close" onclick="closeModal('modal-weight')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="weight-food-name" id="weight-food-name"></div>
+      <div class="weight-prep-name" id="weight-prep-name"></div>
+      <input type="number" class="weight-input-big" id="weight-input" placeholder="0" oninput="updateWeightPreview()" />
+      <div class="weight-unit">grams</div>
+      <div class="weight-preview" id="weight-preview">
+        <div class="weight-preview-item"><div class="weight-preview-val macro-protein" id="wp-protein">0g</div><div class="weight-preview-lbl">Protein</div></div>
+        <div class="weight-preview-item"><div class="weight-preview-val macro-carbs" id="wp-carbs">0g</div><div class="weight-preview-lbl">Carbs</div></div>
+        <div class="weight-preview-item"><div class="weight-preview-val macro-fat" id="wp-fat">0g</div><div class="weight-preview-lbl">Fat</div></div>
+        <div class="weight-preview-item"><div class="weight-preview-val" id="wp-cal">0</div><div class="weight-preview-lbl">kcal</div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-weight')">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmAddToDiary()">Add to diary</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== DB ====================
+let db;
+const DB_NAME = 'EasyMacros';
+const DB_VERSION = 1;
+
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('foods')) d.createObjectStore('foods', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('diary')) d.createObjectStore('diary', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('goals')) d.createObjectStore('goals', { keyPath: 'key' });
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(); };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbGet(store, key) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+function dbPut(store, value) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    const req = tx.objectStore(store).put(value);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+function dbDelete(store, key) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    const req = tx.objectStore(store).delete(key);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+function dbGetAll(store) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+// ==================== STATE ====================
+let currentDate = todayKey();
+let goals = { protein: 0, carbs: 0, fat: 0 };
+let foods = [];
+let diaryEntries = {}; // keyed by date
+let selectMode = null; // { meal } when picking food for diary
+let editingFoodId = null;
+let tempPreps = []; // preps being built for new/edit food modal
+let weightModalState = null; // { food, prep }
+
+const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Other Snacks/Foods'];
+
+function todayKey() {
+  const d = new Date();
+  return d.toISOString().split('T')[0];
+}
+
+function dateFromKey(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+// ==================== TABS ====================
+function switchTab(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'foods') renderFoods();
+  if (tab === 'diary') renderDiary();
+  if (tab === 'goals') renderGoalsScreen();
+}
+
+// ==================== GOALS ====================
+async function loadGoals() {
+  const g = await dbGet('goals', 'main');
+  if (g) goals = g.value;
+}
+
+function saveGoals() {
+  const p = parseFloat(document.getElementById('goal-protein').value) || 0;
+  const c = parseFloat(document.getElementById('goal-carbs').value) || 0;
+  const f = parseFloat(document.getElementById('goal-fat').value) || 0;
+  goals = { protein: p, carbs: c, fat: f };
+  dbPut('goals', { key: 'main', value: goals });
+  const cal = Math.round(p * 4 + c * 4 + f * 9);
+  document.getElementById('goal-cal-display').textContent = cal.toLocaleString();
+  renderGoalsSplit();
+  renderDiarySummary();
+}
+
+function renderGoalsScreen() {
+  document.getElementById('goal-protein').value = goals.protein || '';
+  document.getElementById('goal-carbs').value = goals.carbs || '';
+  document.getElementById('goal-fat').value = goals.fat || '';
+  const cal = Math.round((goals.protein || 0) * 4 + (goals.carbs || 0) * 4 + (goals.fat || 0) * 9);
+  document.getElementById('goal-cal-display').textContent = cal.toLocaleString();
+  renderGoalsSplit();
+}
+
+function renderGoalsSplit() {
+  const p = goals.protein || 0, c = goals.carbs || 0, f = goals.fat || 0;
+  const cal = p * 4 + c * 4 + f * 9;
+  const el = document.getElementById('goals-split-content');
+  if (cal === 0) { el.innerHTML = '<div style="text-align:center;color:var(--gray-400);font-size:13px;padding:8px 0;">Set your macros above to see the split</div>'; return; }
+  const pct = v => cal > 0 ? Math.round(v / cal * 100) : 0;
+  el.innerHTML = `
+    ${splitBar('Protein', pct(p*4), 'var(--blue)', 'var(--blue-light)')}
+    ${splitBar('Carbs', pct(c*4), 'var(--amber)', 'var(--amber-light)')}
+    ${splitBar('Fat', pct(f*9), 'var(--red)', 'var(--red-light)')}
+  `;
+}
+function splitBar(name, pct, color, bg) {
+  return `<div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+      <span style="font-size:13px;font-weight:600;color:${color};">${name}</span>
+      <span style="font-size:13px;color:var(--gray-500);">${pct}%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+  </div>`;
+}
+
+// ==================== FOODS ====================
+async function loadFoods() {
+  foods = await dbGetAll('foods');
+}
+
+function renderFoods() {
+  const query = (document.getElementById('food-search').value || '').toLowerCase();
+  const filtered = foods.filter(f => f.name.toLowerCase().includes(query));
+  const el = document.getElementById('foods-list');
+
+  if (filtered.length === 0) {
+    el.innerHTML = `<div class="empty-state">
+      <div class="empty-state-icon">🥗</div>
+      <p>${foods.length === 0 ? 'No foods yet.<br>Tap "New food" to add your first.' : 'No foods match your search.'}</p>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = filtered.map(food => {
+    const prepCount = (food.preparations || []).length;
+    return `<div class="food-card" id="fc-${food.id}">
+      <div class="food-card-header" onclick="toggleFoodCard('${food.id}')">
+        <div>
+          <div class="food-card-name">${food.name}</div>
+          <div class="food-card-prep-count">${prepCount} preparation${prepCount !== 1 ? 's' : ''}</div>
+        </div>
+        <div class="food-card-chevron" id="chevron-${food.id}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="food-preparations" id="preps-${food.id}" style="display:none;">
+        ${(food.preparations || []).map(prep => `
+          <div class="prep-item">
+            <div>
+              <div class="prep-name">${prep.name}</div>
+              <div class="prep-macros">P: ${prep.protein}g · C: ${prep.carbs}g · F: ${prep.fat}g · ${Math.round(prep.protein*4+prep.carbs*4+prep.fat*9)} kcal <span style="color:var(--gray-400);">per 100g</span></div>
+            </div>
+            <div class="prep-actions">
+              ${selectMode ? `<button class="prep-select-btn" onclick="selectFoodPrep('${food.id}','${prep.id}')">Select</button>` : ''}
+            </div>
+          </div>
+        `).join('')}
+        <div class="food-card-actions">
+          <button class="btn btn-secondary btn-sm" onclick="openEditFoodModal('${food.id}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Edit
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="deleteFood('${food.id}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleFoodCard(id) {
+  const preps = document.getElementById('preps-' + id);
+  const chevron = document.getElementById('chevron-' + id);
+  const isOpen = preps.style.display !== 'none';
+  preps.style.display = isOpen ? 'none' : 'block';
+  chevron.classList.toggle('open', !isOpen);
+}
+
+async function deleteFood(id) {
+  if (!confirm('Delete this food?')) return;
+  await dbDelete('foods', id);
+  await loadFoods();
+  renderFoods();
+  showToast('Food deleted');
+}
+
+// NEW/EDIT FOOD MODAL
+function openNewFoodModal() {
+  editingFoodId = null;
+  tempPreps = [];
+  document.getElementById('food-name-input').value = '';
+  document.getElementById('modal-food-title').textContent = 'New food';
+  renderTempPrepsList();
+  openModal('modal-food');
+}
+
+function openEditFoodModal(id) {
+  const food = foods.find(f => f.id === id);
+  if (!food) return;
+  editingFoodId = id;
+  tempPreps = JSON.parse(JSON.stringify(food.preparations || []));
+  document.getElementById('food-name-input').value = food.name;
+  document.getElementById('modal-food-title').textContent = 'Edit food';
+  renderTempPrepsList();
+  openModal('modal-food');
+}
+
+function renderTempPrepsList() {
+  const el = document.getElementById('food-preps-list');
+  if (tempPreps.length === 0) {
+    el.innerHTML = '<div style="padding:20px; text-align:center; color:var(--gray-400); font-size:13px;">No preparations yet</div>';
+    return;
+  }
+  el.innerHTML = tempPreps.map((p, i) => `
+    <div class="prep-list-item" style="padding:10px 14px;">
+      <div>
+        <div style="font-size:14px;font-weight:500;color:var(--gray-800);">${p.name}</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:2px;">P:${p.protein}g C:${p.carbs}g F:${p.fat}g · ${Math.round(p.protein*4+p.carbs*4+p.fat*9)} kcal/100g</div>
+      </div>
+      <button class="delete-prep-btn" onclick="deleteTempPrep(${i})">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V4h6v2"/></svg>
+      </button>
+    </div>
+  `).join('');
+}
+
+function deleteTempPrep(i) {
+  tempPreps.splice(i, 1);
+  renderTempPrepsList();
+}
+
+function openAddPrepModal() {
+  document.getElementById('prep-name-input').value = '';
+  document.getElementById('prep-protein-input').value = '';
+  document.getElementById('prep-carbs-input').value = '';
+  document.getElementById('prep-fat-input').value = '';
+  document.getElementById('prep-cal-preview').textContent = '0 kcal';
+  openModal('modal-prep');
+}
+
+function updatePrepCalPreview() {
+  const p = parseFloat(document.getElementById('prep-protein-input').value) || 0;
+  const c = parseFloat(document.getElementById('prep-carbs-input').value) || 0;
+  const f = parseFloat(document.getElementById('prep-fat-input').value) || 0;
+  document.getElementById('prep-cal-preview').textContent = Math.round(p*4+c*4+f*9) + ' kcal';
+}
+
+function addPreparation() {
+  const name = document.getElementById('prep-name-input').value.trim();
+  const p = parseFloat(document.getElementById('prep-protein-input').value) || 0;
+  const c = parseFloat(document.getElementById('prep-carbs-input').value) || 0;
+  const f = parseFloat(document.getElementById('prep-fat-input').value) || 0;
+  if (!name) { alert('Please enter a preparation name'); return; }
+  tempPreps.push({ id: Date.now().toString(), name, protein: p, carbs: c, fat: f });
+  renderTempPrepsList();
+  closeModal('modal-prep');
+}
+
+async function saveFood() {
+  const name = document.getElementById('food-name-input').value.trim();
+  if (!name) { alert('Please enter a food name'); return; }
+  if (tempPreps.length === 0) { alert('Please add at least one preparation'); return; }
+  const food = {
+    id: editingFoodId || Date.now().toString(),
+    name,
+    preparations: tempPreps
+  };
+  await dbPut('foods', food);
+  await loadFoods();
+  renderFoods();
+  closeModal('modal-food');
+  showToast(editingFoodId ? 'Food updated' : 'Food saved');
+}
+
+// ==================== SELECT MODE ====================
+function addFoodToDiaryMeal(meal) {
+  selectMode = { meal };
+  document.getElementById('select-meal-name').textContent = meal;
+  document.getElementById('select-mode-banner').style.display = 'flex';
+  document.getElementById('foods-subtitle').textContent = 'Tap a food preparation to select it';
+  switchTab('foods');
+}
+
+function cancelSelectMode() {
+  selectMode = null;
+  document.getElementById('select-mode-banner').style.display = 'none';
+  document.getElementById('foods-subtitle').textContent = 'Your food library';
+  renderFoods();
+  switchTab('diary');
+}
+
+function selectFoodPrep(foodId, prepId) {
+  const food = foods.find(f => f.id === foodId);
+  const prep = (food.preparations || []).find(p => p.id === prepId);
+  if (!food || !prep) return;
+  weightModalState = { food, prep, meal: selectMode.meal };
+  document.getElementById('weight-food-name').textContent = food.name;
+  document.getElementById('weight-prep-name').textContent = prep.name;
+  document.getElementById('weight-input').value = '';
+  updateWeightPreview();
+  openModal('modal-weight');
+}
+
+function updateWeightPreview() {
+  if (!weightModalState) return;
+  const { prep } = weightModalState;
+  const w = parseFloat(document.getElementById('weight-input').value) || 0;
+  const ratio = w / 100;
+  document.getElementById('wp-protein').textContent = Math.round(prep.protein * ratio * 10) / 10 + 'g';
+  document.getElementById('wp-carbs').textContent = Math.round(prep.carbs * ratio * 10) / 10 + 'g';
+  document.getElementById('wp-fat').textContent = Math.round(prep.fat * ratio * 10) / 10 + 'g';
+  document.getElementById('wp-cal').textContent = Math.round((prep.protein*4 + prep.carbs*4 + prep.fat*9) * ratio);
+}
+
+async function confirmAddToDiary() {
+  const w = parseFloat(document.getElementById('weight-input').value) || 0;
+  if (w <= 0) { alert('Please enter a weight in grams'); return; }
+  const { food, prep, meal } = weightModalState;
+  const ratio = w / 100;
+
+  // Load diary for current date
+  const dateEntry = await dbGet('diary', currentDate) || { id: currentDate, meals: {} };
+  if (!dateEntry.meals[meal]) dateEntry.meals[meal] = [];
+  dateEntry.meals[meal].push({
+    id: Date.now().toString(),
+    foodName: food.name,
+    prepName: prep.name,
+    grams: w,
+    protein: Math.round(prep.protein * ratio * 10) / 10,
+    carbs: Math.round(prep.carbs * ratio * 10) / 10,
+    fat: Math.round(prep.fat * ratio * 10) / 10,
+    calories: Math.round((prep.protein*4 + prep.carbs*4 + prep.fat*9) * ratio)
+  });
+  await dbPut('diary', dateEntry);
+
+  closeModal('modal-weight');
+  cancelSelectMode();
+  showToast('Added to ' + meal);
+  renderDiary();
+}
+
+// ==================== DIARY ====================
+function changeDate(delta) {
+  const d = dateFromKey(currentDate);
+  d.setDate(d.getDate() + delta);
+  currentDate = d.toISOString().split('T')[0];
+  renderDiary();
+}
+
+async function renderDiary() {
+  updateDateDisplay();
+  const dateEntry = await dbGet('diary', currentDate) || { id: currentDate, meals: {} };
+  renderDiarySummary(dateEntry);
+  renderMealSections(dateEntry);
+}
+
+function updateDateDisplay() {
+  const d = dateFromKey(currentDate);
+  const today = todayKey();
+  const yesterday = (() => { const y = new Date(); y.setDate(y.getDate()-1); return y.toISOString().split('T')[0]; })();
+  let main, day;
+  if (currentDate === today) { main = 'Today'; }
+  else if (currentDate === yesterday) { main = 'Yesterday'; }
+  else { main = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+  day = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('date-display-main').textContent = main;
+  document.getElementById('date-display-day').textContent = currentDate === today ? d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : day;
+}
+
+function renderDiarySummary(dateEntry) {
+  let totalP = 0, totalC = 0, totalF = 0, totalCal = 0;
+  if (dateEntry) {
+    MEALS.forEach(meal => {
+      (dateEntry.meals[meal] || []).forEach(item => {
+        totalP += item.protein;
+        totalC += item.carbs;
+        totalF += item.fat;
+        totalCal += item.calories;
+      });
+    });
+  }
+  totalP = Math.round(totalP * 10) / 10;
+  totalC = Math.round(totalC * 10) / 10;
+  totalF = Math.round(totalF * 10) / 10;
+  totalCal = Math.round(totalCal);
+
+  const goalCal = Math.round((goals.protein||0)*4 + (goals.carbs||0)*4 + (goals.fat||0)*9);
+  const pct = goalCal > 0 ? Math.min(totalCal / goalCal, 1) : 0;
+  const circumference = 207.3;
+  const offset = circumference - (circumference * pct);
+
+  document.getElementById('cal-ring').style.strokeDashoffset = offset;
+  document.getElementById('cal-ring').style.stroke = totalCal > goalCal && goalCal > 0 ? '#EF4444' : '#3B82F6';
+  document.getElementById('cal-ring-pct').textContent = goalCal > 0 ? Math.round(pct * 100) + '%' : '';
+  document.getElementById('diary-cal-consumed').textContent = totalCal.toLocaleString();
+  document.getElementById('diary-cal-goal').textContent = goalCal.toLocaleString();
+
+  const remaining = goalCal - totalCal;
+  const remEl = document.getElementById('diary-cal-remaining');
+  if (goalCal === 0) { remEl.textContent = 'Set a goal in the Goals tab'; remEl.style.color = 'var(--gray-400)'; }
+  else if (remaining >= 0) { remEl.textContent = remaining + ' kcal remaining'; remEl.style.color = 'var(--green)'; }
+  else { remEl.textContent = Math.abs(remaining) + ' kcal over goal'; remEl.style.color = 'var(--red)'; }
+
+  // Macro bars
+  const barPct = (val, goal) => goal > 0 ? Math.min(val / goal * 100, 100) + '%' : '0%';
+  document.getElementById('diary-p-consumed').textContent = totalP;
+  document.getElementById('diary-p-goal').textContent = goals.protein || 0;
+  document.getElementById('bar-protein').style.width = barPct(totalP, goals.protein);
+  document.getElementById('diary-c-consumed').textContent = totalC;
+  document.getElementById('diary-c-goal').textContent = goals.carbs || 0;
+  document.getElementById('bar-carbs').style.width = barPct(totalC, goals.carbs);
+  document.getElementById('diary-f-consumed').textContent = totalF;
+  document.getElementById('diary-f-goal').textContent = goals.fat || 0;
+  document.getElementById('bar-fat').style.width = barPct(totalF, goals.fat);
+}
+
+function renderMealSections(dateEntry) {
+  const el = document.getElementById('meal-sections');
+  el.innerHTML = MEALS.map(meal => {
+    const items = (dateEntry && dateEntry.meals[meal]) || [];
+    const mealCal = Math.round(items.reduce((s, i) => s + i.calories, 0));
+    return `<div class="meal-section">
+      <div class="meal-header-row">
+        <span class="meal-name">${meal}</span>
+        <span class="meal-cal-badge">${mealCal} kcal</span>
+      </div>
+      <div class="meal-foods">
+        ${items.map(item => `
+          <div class="meal-food-item">
+            <div class="food-item-left">
+              <div class="food-item-name">${item.foodName}</div>
+              <div class="food-item-detail">${item.prepName} · ${item.grams}g · P:${item.protein}g C:${item.carbs}g F:${item.fat}g</div>
+            </div>
+            <div class="food-item-macros">
+              <span class="food-item-cal">${item.calories} kcal</span>
+              <button class="food-item-delete" onclick="removeDiaryItem('${meal}','${item.id}')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V4h6v2"/></svg>
+              </button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="meal-add-row">
+        <button class="btn-add-food" onclick="addFoodToDiaryMeal('${meal}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add food
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function removeDiaryItem(meal, itemId) {
+  const dateEntry = await dbGet('diary', currentDate);
+  if (!dateEntry) return;
+  dateEntry.meals[meal] = (dateEntry.meals[meal] || []).filter(i => i.id !== itemId);
+  await dbPut('diary', dateEntry);
+  renderDiary();
+  showToast('Item removed');
+}
+
+// ==================== MODALS ====================
+function openModal(id) { document.getElementById(id).style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; document.body.style.overflow = ''; }
+function closeModalOnOverlay(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+
+// ==================== TOAST ====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ==================== INIT ====================
+async function init() {
+  await initDB();
+  await loadGoals();
+  await loadFoods();
+  renderDiary();
+  // Set active tab
+  document.getElementById('tab-diary').classList.add('active');
+}
+
+init();
+</script>
+</body>
+</html>

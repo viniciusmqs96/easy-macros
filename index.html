@@ -12,44 +12,28 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 :root {
-  --blue:#3B82F6; --blue-light:#EFF6FF; --blue-mid:#BFDBFE;
-  --green:#22C55E; --green-light:#F0FDF4;
-  --amber:#F59E0B; --amber-light:#FFFBEB;
-  --red:#EF4444; --red-light:#FEF2F2;
-  --purple:#8B5CF6; --purple-light:#F5F3FF;
-  --teal:#14B8A6; --teal-light:#F0FDFA;
-  --gray-50:#F9FAFB;--gray-100:#F3F4F6;--gray-200:#E5E7EB;--gray-300:#D1D5DB;
-  --gray-400:#9CA3AF;--gray-500:#6B7280;--gray-600:#4B5563;--gray-700:#374151;
-  --gray-800:#1F2937;--gray-900:#111827;--white:#FFFFFF;
-  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:20px;
-  --shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
-}
-body.dark-mode {
+  --blue:#3B82F6; --blue-light:#173154; --blue-mid:#2C4C7A;
+  --green:#22C55E; --green-light:#123321;
+  --amber:#F59E0B; --amber-light:#3D2E0E;
+  --red:#EF4444; --red-light:#3D1C1C;
+  --purple:#8B5CF6; --purple-light:#2E2050;
+  --teal:#14B8A6; --teal-light:#0F2E29;
   --gray-50:#232326;--gray-100:#1C1C1E;--gray-200:#3A3A3C;--gray-300:#48484A;
   --gray-400:#8E8E93;--gray-500:#98989D;--gray-600:#AEAEB2;--gray-700:#C7C7CC;
   --gray-800:#E5E5EA;--gray-900:#F5F5F7;--white:#28282A;
-  --blue-light:#173154;--amber-light:#3D2E0E;--red-light:#3D1C1C;--teal-light:#0F2E29;--green-light:#123321;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:20px;
   --shadow:0 1px 3px rgba(0,0,0,0.35),0 1px 2px rgba(0,0,0,0.25);
-  background:#000000;
 }
-body.dark-mode #app { background:#000000; }
-body.dark-mode .page-header,
-body.dark-mode #tab-bar { background:rgba(28,28,30,0.85); }
-body.dark-mode .modal-close { color:var(--gray-700); }
-body.dark-mode .form-input,
-body.dark-mode .prep-form-input,
-body.dark-mode .weight-input-big,
-body.dark-mode .weight-today-box { color:var(--gray-900); }
-body { font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif; background:var(--gray-100); color:var(--gray-900); min-height:100vh; min-height:-webkit-fill-available; overscroll-behavior:none; }
-#app { display:flex; flex-direction:column; height:100vh; height:-webkit-fill-available; max-width:430px; margin:0 auto; background:var(--gray-100); }
+body { font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif; background:#000000; color:var(--gray-900); min-height:100vh; min-height:-webkit-fill-available; overscroll-behavior:none; }
+#app { display:flex; flex-direction:column; height:100vh; height:-webkit-fill-available; max-width:430px; margin:0 auto; background:#000000; }
 #content { flex:1; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; padding-bottom:92px; }
-#tab-bar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px; background:rgba(255,255,255,0.94); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-top:1px solid var(--gray-200); display:flex; padding:14px 6px calc(env(safe-area-inset-bottom,12px) + 4px); z-index:100; }
+#tab-bar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px; background:rgba(28,28,30,0.9); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-top:1px solid var(--gray-200); display:flex; padding:14px 6px calc(env(safe-area-inset-bottom,12px) + 4px); z-index:100; }
 .tab-btn { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:none; border:none; cursor:pointer; font-size:11.5px; font-weight:600; color:var(--gray-400); padding:6px 2px; min-height:52px; }
 .tab-btn.active { color:var(--blue); }
 .tab-btn svg { width:25px; height:25px; stroke-width:1.8; }
 .screen { display:none; }
 .screen.active { display:block; }
-.page-header { background:rgba(255,255,255,0.92); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); padding:calc(env(safe-area-inset-top,20px) + 14px) 20px 14px; position:sticky; top:0; z-index:50; border-bottom:1px solid var(--gray-200); }
+.page-header { background:rgba(28,28,30,0.9); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); padding:calc(env(safe-area-inset-top,20px) + 14px) 20px 14px; position:sticky; top:0; z-index:50; border-bottom:1px solid var(--gray-200); }
 .page-title { font-size:23px; font-weight:700; letter-spacing:-0.3px; }
 .page-subtitle { font-size:12.5px; color:var(--gray-500); margin-top:1px; }
 .card { background:var(--white); border-radius:var(--radius-lg); box-shadow:var(--shadow); margin:12px 16px 0; overflow:hidden; }
@@ -162,7 +146,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',san
 .select-mode-banner { background:var(--blue); color:white; padding:10px 16px; font-size:13px; font-weight:500; display:flex; justify-content:space-between; align-items:center; }
 .select-mode-cancel { background:rgba(255,255,255,0.2); border:none; color:white; border-radius:var(--radius-sm); padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer; }
 .section-spacer { height:12px; }
-.toast { position:fixed; top:60px; left:50%; transform:translateX(-50%); background:var(--gray-900); color:white; padding:10px 20px; border-radius:99px; font-size:13px; font-weight:500; z-index:999; opacity:0; transition:opacity 0.2s; white-space:nowrap; pointer-events:none; }
+.toast { position:fixed; top:60px; left:50%; transform:translateX(-50%); background:#3A3A3C; color:#FFFFFF; padding:10px 20px; border-radius:99px; font-size:13px; font-weight:600; z-index:999; opacity:0; transition:opacity 0.2s; white-space:nowrap; pointer-events:none; box-shadow:0 4px 12px rgba(0,0,0,0.5); }
 .toast.show { opacity:1; }
 .prep-list-item { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--gray-100); }
 .prep-list-item:last-child { border-bottom:none; }
@@ -190,14 +174,14 @@ body { font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',san
 .split-actions-row { display:flex; gap:8px; padding:0 16px 12px; }
 .back-row { display:flex; align-items:center; gap:6px; padding:2px 0 4px; color:var(--blue); font-size:14px; font-weight:600; cursor:pointer; }
 .back-row svg { width:18px; height:18px; stroke-width:2.5; }
-.exercise-card { background:var(--white); border-radius:var(--radius-lg); box-shadow:var(--shadow); margin:0 16px 10px; padding:14px 16px; }
-.exercise-card.done { opacity:0.6; }
+.exercise-card { background:transparent; border-radius:var(--radius-lg); padding:14px 16px; margin:0; position:relative; z-index:2; }
+.exercise-card.done .exercise-top { opacity:0.55; }
 .exercise-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
 .exercise-name { font-size:15px; font-weight:700; color:var(--gray-900); }
 .exercise-name.done { text-decoration:line-through; }
 .exercise-sets { font-size:12px; font-weight:600; color:var(--blue); margin-top:2px; }
 .exercise-notes { font-size:12px; color:var(--gray-500); margin-top:6px; line-height:1.5; }
-.check-circle { width:26px; height:26px; border-radius:50%; border:2px solid var(--gray-200); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.check-circle { width:34px; height:34px; border-radius:50%; border:2px solid var(--gray-200); flex-shrink:0; display:flex; align-items:center; justify-content:center; cursor:pointer; }
 .check-circle.done { background:var(--green); border-color:var(--green); }
 .weight-log-row { display:flex; align-items:center; gap:8px; margin-top:10px; }
 .weight-last-box { flex:1; background:var(--gray-50); border-radius:var(--radius-sm); padding:8px 10px; text-align:center; }
@@ -205,24 +189,38 @@ body { font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',san
 .weight-last-val { font-size:15px; font-weight:700; margin-top:1px; }
 .weight-today-box { flex:1; display:flex; align-items:center; background:var(--gray-50); border:1.5px solid var(--gray-200); border-radius:var(--radius-sm); padding:6px 10px; }
 .weight-today-box.filled { border-color:var(--green); background:var(--green-light); }
-.weight-today-box input { border:none; background:none; outline:none; font-size:15px; font-weight:700; width:100%; text-align:center; -webkit-appearance:none; }
-.exercise-delete { background:none; border:none; color:var(--gray-300); padding:4px; cursor:pointer; }
-.exercise-delete svg { width:16px; height:16px; stroke-width:2; }
-.cardio-note { margin:12px 16px 0; background:var(--teal-light); color:#0F766E; font-size:12px; font-weight:500; padding:10px 14px; border-radius:var(--radius-md); }
-.theme-toggle-btn { position:fixed; top:calc(env(safe-area-inset-top,20px) + 8px); right:16px; left:auto; z-index:150; width:34px; height:34px; border-radius:50%; border:none; background:rgba(120,120,128,0.16); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--gray-700); }
-.theme-toggle-btn svg { width:18px; height:18px; stroke-width:2; }
-body.dark-mode .cardio-note { color:#5EEAD4; }
+.weight-today-box input { border:none; background:none; outline:none; font-size:15px; font-weight:700; width:100%; text-align:center; -webkit-appearance:none; color:#FFFFFF; }
+.weight-today-box input::placeholder { color:var(--gray-500); }
+/* Swipe-to-delete for splits */
+.swipe-wrap { position:relative; overflow:hidden; border-radius:var(--radius-lg); margin-bottom:8px; }
+.swipe-actions { position:absolute; top:0; right:0; bottom:0; display:flex; z-index:1; }
+.swipe-action-btn { display:flex; align-items:center; justify-content:center; width:76px; border:none; color:white; font-size:13px; font-weight:600; cursor:pointer; }
+.swipe-action-btn.edit { background:var(--blue); }
+.swipe-action-btn.delete { background:var(--red); }
+.swipe-content { position:relative; background:var(--white); touch-action:pan-y; will-change:transform; z-index:2; transform:translateX(0); }
+.swipe-content.no-transition { transition:none; }
+.swipe-content.snap { transition:transform 0.2s ease; }
+/* Exercise card + drag reorder */
+.exercise-card.dragging { box-shadow:0 8px 20px rgba(0,0,0,0.5); transform:scale(1.02); z-index:10; position:relative; }
+.exercise-swipe-wrap.dragging-wrap { opacity:0.96; }
+.exercise-swipe-content { position:relative; background:var(--white); touch-action:pan-y; will-change:transform; z-index:2; transform:translateX(0); }
+.exercise-swipe-content.no-transition { transition:none; }
+.exercise-swipe-content.snap { transition:transform 0.2s ease; }
+.exercise-swipe-wrap { touch-action:pan-y; position:relative; overflow:hidden; border-radius:var(--radius-lg); margin:0 16px 10px; }
+.cardio-note { margin:12px 16px 0; background:var(--teal-light); color:#5EEAD4; font-size:12px; font-weight:500; padding:10px 14px; border-radius:var(--radius-md); }
+
 </style>
 </head>
 <body>
 <div id="app">
-<button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
 <div id="content">
 
 <div class="screen active" id="screen-diary">
-  <div class="page-header" style="padding-top:52px;padding-bottom:0;">
-    <div style="padding:0 0 12px;"><div class="page-title">Diary</div></div>
-    <div class="date-nav">
+  <div class="page-header">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div><div class="page-title">Diary</div><div class="page-subtitle">Track your macros</div></div>
+    </div>
+    <div class="date-nav" style="margin:12px -20px 0;">
       <button class="date-nav-btn" onclick="changeDate(-1)">‹</button>
       <div class="date-display"><div class="date-main" id="date-display-main"></div><div class="date-day" id="date-display-day"></div></div>
       <button class="date-nav-btn" onclick="changeDate(1)">›</button>
@@ -282,12 +280,12 @@ body.dark-mode .cardio-note { color:#5EEAD4; }
 </div>
 
 <div class="screen" id="screen-workout">
-  <div class="page-header" style="padding-bottom:0;">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:12px;">
+  <div class="page-header">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
       <div><div class="page-title" id="workout-header-title">Workout</div><div class="page-subtitle" id="workout-header-subtitle">Your splits</div></div>
       <button class="btn btn-primary btn-sm" id="workout-header-btn" onclick="openNewSplitModal()">+ Split</button>
     </div>
-    <div class="date-nav">
+    <div class="date-nav" style="margin:12px -20px 0;">
       <button class="date-nav-btn" onclick="changeWorkoutDate(-1)">‹</button>
       <div class="date-display"><div class="date-main" id="workout-date-display-main"></div><div class="date-day" id="workout-date-display-day"></div></div>
       <button class="date-nav-btn" onclick="changeWorkoutDate(1)">›</button>
@@ -310,7 +308,11 @@ body.dark-mode .cardio-note { color:#5EEAD4; }
 </div>
 
 <div class="screen" id="screen-goals">
-  <div class="page-header"><div class="page-title">Goals</div><div class="page-subtitle">Daily macro targets</div></div>
+  <div class="page-header">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div><div class="page-title">Goals</div><div class="page-subtitle">Daily macro targets</div></div>
+    </div>
+  </div>
   <div style="padding:8px 0;">
     <div class="goals-section">
       <div class="goals-section-title">Daily macros</div>
@@ -451,13 +453,17 @@ body.dark-mode .cardio-note { color:#5EEAD4; }
 
 <div id="modal-exercise" class="modal-overlay" style="display:none;" onclick="closeModalOnOverlay(event,'modal-exercise')">
   <div class="modal"><div class="modal-handle"></div>
-    <div class="modal-header"><span class="modal-title">Add exercise</span><button class="modal-close" onclick="closeModal('modal-exercise')">✕</button></div>
+    <div class="modal-header"><span class="modal-title" id="modal-exercise-title">Add exercise</span><button class="modal-close" onclick="closeModal('modal-exercise')">✕</button></div>
     <div class="modal-body">
       <div class="prep-form-row"><div class="prep-form-label">Exercise name</div><input type="text" class="prep-form-input" id="exercise-name-input" placeholder="e.g. Barbell squats" /></div>
       <div class="prep-form-row"><div class="prep-form-label">Working sets / reps</div><input type="text" class="prep-form-input" id="exercise-sets-input" placeholder="e.g. 4 working sets, 8-12 reps" /></div>
       <div class="prep-form-row"><div class="prep-form-label">Notes / technique (optional)</div><textarea class="prep-form-input" id="exercise-notes-input" placeholder="e.g. Full ROM, control the eccentric..." rows="3" style="resize:none;"></textarea></div>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px 2px;cursor:pointer;">
+        <input type="checkbox" id="exercise-noweight-input" style="width:20px;height:20px;accent-color:var(--blue);" />
+        <span style="font-size:14px;color:var(--gray-800);">This exercise has no weight (bodyweight, abs, etc.)</span>
+      </label>
     </div>
-    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-exercise')">Cancel</button><button class="btn btn-primary" onclick="saveExercise()">Add exercise</button></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-exercise')">Cancel</button><button class="btn btn-primary" id="modal-exercise-save-btn" onclick="saveExercise()">Add exercise</button></div>
   </div>
 </div>
 
@@ -529,7 +535,7 @@ const DEFAULT_SPLITS = [
     { id:'ex6', name:'Lateral raises + rear delt raises', sets:'4 working sets, 8-12 to 12-15 reps each', notes:'Maximum pump here. One drop set with each set.' },
     { id:'ex7', name:'Lateral raises cable + one arm tricep kickback', sets:'4 working sets each, 10-12 reps', notes:'Slow and controlled.' },
     { id:'ex8', name:'Triceps pushdown (rope)', sets:'5 working sets, 8-12 reps', notes:'Squeeze hard and pull the rope apart towards the end of the movement.' },
-    { id:'ex9', name:'Abs', sets:'4 working sets, 20 reps each', notes:'Crunches, serratus crunches, lying leg raises.' }
+    { id:'ex9', name:'Abs', sets:'4 working sets, 20 reps each', notes:'Crunches, serratus crunches, lying leg raises.', noWeight:true }
   ]},
   { id:'split_pull', name:'Workout B - Pull', cardioNote:"Cardio: 50min treadmill, 5% incline, 5.5km/h", exercises:[
     { id:'ex1', name:'Lat pulldown (machine)', sets:'2 working sets, 8-12 reps', notes:'Warm up exercise. Full ROM, nice stretch and squeeze. Moderate weight, not close to failure.' },
@@ -539,7 +545,7 @@ const DEFAULT_SPLITS = [
     { id:'ex5', name:'Cable pullover', sets:'3 working sets, 15-18 reps', notes:"Full stretch, hard squeeze. Don't use your tricep here." },
     { id:'ex6', name:'Barbell bicep curl', sets:'4 working sets, 10-12 reps', notes:'Nice and controlled. No swinging.' },
     { id:'ex7', name:'Larry Scott dumbbell hammer curl', sets:'4 working sets, 15-18 reps', notes:'' },
-    { id:'ex8', name:'Ab crunches + hanging leg raises', sets:'2 working sets, 20 reps each', notes:'' }
+    { id:'ex8', name:'Ab crunches + hanging leg raises', sets:'2 working sets, 20 reps each', notes:'', noWeight:true }
   ]},
   { id:'split_legs', name:'Workout C - Legs', cardioNote:"Cardio: 50min treadmill, 5% incline, 5.5km/h", exercises:[
     { id:'ex1', name:'Leg extensions', sets:'2 working sets, 10-10-10 reps', notes:'We want to fill your quads with blood here.' },
@@ -1002,18 +1008,53 @@ async function seedSplitsIfEmpty() {
 async function loadWorkoutLogs() { workoutLogs = await dbGetAll('workoutLogs'); }
 
 function lastWeightFor(splitId, exerciseId) {
-  const entries = workoutLogs.filter(l => l.data && l.data[splitId] && l.data[splitId][exerciseId] !== undefined && l.id < currentWorkoutDate);
-  const past = entries.map(l => ({date:l.id, weight:l.data[splitId][exerciseId]})).sort((a,b)=>a.date<b.date?1:-1);
+  const entries = workoutLogs.filter(l => l.data && l.data[splitId] && l.data[splitId][exerciseId] && l.data[splitId][exerciseId].w != null && l.id < currentWorkoutDate);
+  const past = entries.map(l => ({date:l.id, weight:l.data[splitId][exerciseId].w})).sort((a,b)=>a.date<b.date?1:-1);
   if (past.length > 0) return past[0].weight;
   return null;
 }
-function loggedWeightFor(splitId, exerciseId) {
+function getLogEntry(splitId, exerciseId) {
   const dateEntry = workoutLogs.find(l => l.id === currentWorkoutDate);
-  if (dateEntry && dateEntry.data && dateEntry.data[splitId] && dateEntry.data[splitId][exerciseId] !== undefined) {
+  if (dateEntry && dateEntry.data && dateEntry.data[splitId] && dateEntry.data[splitId][exerciseId]) {
     return dateEntry.data[splitId][exerciseId];
   }
-  return null;
+  return { w: null, c: false };
 }
+async function setExerciseLog(splitId, exerciseId, patch) {
+  const date = currentWorkoutDate;
+  let entry = await dbGet('workoutLogs', date) || { id: date, data: {} };
+  if (!entry.data[splitId]) entry.data[splitId] = {};
+  const current = entry.data[splitId][exerciseId] || { w: null, c: false };
+  entry.data[splitId][exerciseId] = { ...current, ...patch };
+  await dbPut('workoutLogs', entry);
+  await loadWorkoutLogs();
+}
+function sanitizeWeightInput(el) {
+  let v = el.value.replace(',', '.');
+  v = v.replace(/[^0-9.]/g, '');
+  const parts = v.split('.');
+  if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
+  el.value = v;
+}
+async function logExerciseWeight(splitId, exerciseId, value) {
+  const trimmed = (value || '').trim();
+  if (trimmed === '') {
+    await setExerciseLog(splitId, exerciseId, { w: null });
+  } else {
+    const w = parseFloat(trimmed);
+    if (isNaN(w)) return;
+    await setExerciseLog(splitId, exerciseId, { w, c: true });
+  }
+  renderSplitDetail();
+  renderSplitsList();
+}
+async function toggleExerciseComplete(splitId, exerciseId) {
+  const current = getLogEntry(splitId, exerciseId);
+  await setExerciseLog(splitId, exerciseId, { c: !current.c });
+  renderSplitDetail();
+  renderSplitsList();
+}
+
 function changeWorkoutDate(delta) {
   const d = dateFromKey(currentWorkoutDate);
   d.setDate(d.getDate() + delta);
@@ -1036,21 +1077,27 @@ function renderSplitsList() {
   if (splits.length === 0) { el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">:)</div><p>No splits yet. Tap "+ Split" to create one.</p></div>'; return; }
   el.innerHTML = splits.map(split => {
     const total = (split.exercises||[]).length;
-    const done = (split.exercises||[]).filter(ex => loggedWeightFor(split.id, ex.id) !== null).length;
+    const done = (split.exercises||[]).filter(ex => getLogEntry(split.id, ex.id).c).length;
     const complete = total > 0 && done === total;
-    const badgeStyle = complete ? 'background:var(--green-light);color:#15803D;' : done > 0 ? 'background:var(--blue-light);color:#1D4ED8;' : 'background:var(--gray-100);color:var(--gray-500);';
+    const badgeStyle = complete ? 'background:var(--green-light);color:#4ADE80;' : done > 0 ? 'background:var(--blue-light);color:#93C5FD;' : 'background:var(--gray-100);color:var(--gray-500);';
     const badgeText = complete ? 'Completed' : done > 0 ? done+'/'+total+' done' : 'Not started';
-    return `<div class="food-card">
-      <div class="split-card" style="cursor:pointer;" onclick="openSplitDetail('${split.id}')">
-        <div><div class="split-card-name">${split.name}</div><div class="split-card-meta">${total} exercise${total!==1?'s':''}</div></div>
-        <span class="split-progress-badge" style="${badgeStyle}">${badgeText}</span>
-      </div>
-      <div class="split-actions-row">
-        <button class="btn btn-secondary btn-sm" onclick="openEditSplitModal('${split.id}')">Edit name</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteSplit('${split.id}')">Delete</button>
+    return `<div class="swipe-wrap" data-split-id="${split.id}">
+      <div class="swipe-actions"><button class="swipe-action-btn delete" onclick="deleteSplit('${split.id}')">Delete</button></div>
+      <div class="swipe-content food-card">
+        <div class="split-card" onclick="handleSplitTap(event,'${split.id}')">
+          <div><div class="split-card-name">${split.name}</div><div class="split-card-meta">${total} exercise${total!==1?'s':''}</div></div>
+          <span class="split-progress-badge" style="${badgeStyle}">${badgeText}</span>
+        </div>
+        <div class="split-actions-row">
+          <button class="btn btn-secondary btn-sm" onclick="openEditSplitModal('${split.id}')">Edit name</button>
+        </div>
       </div>
     </div>`;
   }).join('');
+}
+function handleSplitTap(e, splitId) {
+  if (e.currentTarget.closest('.swipe-content').dataset.x && parseFloat(e.currentTarget.closest('.swipe-content').dataset.x) !== 0) return;
+  openSplitDetail(splitId);
 }
 
 function openSplitDetail(splitId) {
@@ -1081,42 +1128,32 @@ function renderSplitDetail() {
   if (exercises.length === 0) { el.innerHTML = '<div class="empty-state"><p>No exercises yet. Add your first one below.</p></div>'; return; }
   el.innerHTML = exercises.map(ex => {
     const last = lastWeightFor(split.id, ex.id);
-    const logged = loggedWeightFor(split.id, ex.id);
-    const isDone = logged !== null;
-    return `<div class="exercise-card ${isDone?'done':''}">
-      <div class="exercise-top">
-        <div style="flex:1;">
-          <div class="exercise-name ${isDone?'done':''}">${ex.name}</div>
-          <div class="exercise-sets">${ex.sets||''}</div>
-          ${ex.notes?`<div class="exercise-notes">${ex.notes}</div>`:''}
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-          <div class="check-circle ${isDone?'done':''}">${isDone?'<svg viewBox="0 0 24 24" fill="none" stroke="white" style="width:14px;height:14px;stroke-width:3"><polyline points="20 6 9 17 4 12"/></svg>':''}</div>
-          <button class="exercise-delete" onclick="deleteExercise('${ex.id}')">✕</button>
-        </div>
-      </div>
-      <div class="weight-log-row">
+    const logEntry = getLogEntry(split.id, ex.id);
+    const isDone = logEntry.c;
+    const weightRow = ex.noWeight ? '' : `<div class="weight-log-row">
         <div class="weight-last-box"><div class="weight-last-lbl">Last time</div><div class="weight-last-val">${last!==null?last+' kg':'—'}</div></div>
         <div class="weight-today-box ${isDone?'filled':''}">
-          <input type="number" placeholder="kg" value="${logged!==null?logged:''}" onchange="logExerciseWeight('${ex.id}',this.value)" />
+          <input type="text" inputmode="decimal" placeholder="kg" value="${logEntry.w!=null?logEntry.w:''}" oninput="sanitizeWeightInput(this)" onchange="logExerciseWeight('${split.id}','${ex.id}',this.value)" />
         </div>
+      </div>`;
+    return `<div class="exercise-swipe-wrap" data-exercise-id="${ex.id}">
+      <div class="swipe-actions">
+        <button class="swipe-action-btn edit" onclick="openEditExerciseModal('${ex.id}')">Edit</button>
+        <button class="swipe-action-btn delete" onclick="deleteExercise('${ex.id}')">Delete</button>
+      </div>
+      <div class="exercise-swipe-content exercise-card ${isDone?'done':''}">
+        <div class="exercise-top">
+          <div style="flex:1;">
+            <div class="exercise-name ${isDone?'done':''}">${ex.name}</div>
+            <div class="exercise-sets">${ex.sets||''}</div>
+            ${ex.notes?`<div class="exercise-notes">${ex.notes}</div>`:''}
+          </div>
+          <div class="check-circle ${isDone?'done':''}" onclick="toggleExerciseComplete('${split.id}','${ex.id}')">${isDone?'<svg viewBox="0 0 24 24" fill="none" stroke="white" style="width:16px;height:16px;stroke-width:3"><polyline points="20 6 9 17 4 12"/></svg>':''}</div>
+        </div>
+        ${weightRow}
       </div>
     </div>`;
   }).join('');
-}
-async function logExerciseWeight(exerciseId, value) {
-  const w = parseFloat(value);
-  const date = currentWorkoutDate;
-  let entry = await dbGet('workoutLogs', date) || { id: date, data: {} };
-  if (!entry.data[currentSplitId]) entry.data[currentSplitId] = {};
-  if (isNaN(w) || value === '') {
-    delete entry.data[currentSplitId][exerciseId];
-  } else {
-    entry.data[currentSplitId][exerciseId] = w;
-  }
-  await dbPut('workoutLogs', entry);
-  await loadWorkoutLogs();
-  renderSplitDetail();
 }
 
 function openNewSplitModal() {
@@ -1153,17 +1190,37 @@ async function saveSplit() {
   showToast('Split saved');
 }
 async function deleteSplit(id) {
-  if (!confirm('Delete this split and all its exercises?')) return;
+  openSplitSwipe = null;
   await dbDelete('splits', id);
   await loadSplits();
   renderSplitsList();
   showToast('Split deleted');
 }
 
+let editingExerciseId = null;
 function openAddExerciseModal() {
+  editingExerciseId = null;
+  document.getElementById('modal-exercise-title').textContent = 'Add exercise';
+  document.getElementById('modal-exercise-save-btn').textContent = 'Add exercise';
   document.getElementById('exercise-name-input').value = '';
   document.getElementById('exercise-sets-input').value = '';
   document.getElementById('exercise-notes-input').value = '';
+  document.getElementById('exercise-noweight-input').checked = false;
+  openModal('modal-exercise');
+}
+function openEditExerciseModal(exerciseId) {
+  const split = splits.find(s => s.id === currentSplitId);
+  const ex = (split.exercises||[]).find(e => e.id === exerciseId);
+  if (!ex) return;
+  editingExerciseId = exerciseId;
+  document.getElementById('modal-exercise-title').textContent = 'Edit exercise';
+  document.getElementById('modal-exercise-save-btn').textContent = 'Save changes';
+  document.getElementById('exercise-name-input').value = ex.name;
+  document.getElementById('exercise-sets-input').value = ex.sets || '';
+  document.getElementById('exercise-notes-input').value = ex.notes || '';
+  document.getElementById('exercise-noweight-input').checked = !!ex.noWeight;
+  closeSwipe(document.querySelector(`.exercise-swipe-wrap[data-exercise-id="${exerciseId}"] .exercise-swipe-content`));
+  openExerciseSwipe = null;
   openModal('modal-exercise');
 }
 async function saveExercise() {
@@ -1171,17 +1228,23 @@ async function saveExercise() {
   if (!name) { alert('Please enter an exercise name'); return; }
   const sets = document.getElementById('exercise-sets-input').value.trim();
   const notes = document.getElementById('exercise-notes-input').value.trim();
+  const noWeight = document.getElementById('exercise-noweight-input').checked;
   const split = splits.find(s => s.id === currentSplitId);
   if (!split.exercises) split.exercises = [];
-  split.exercises.push({ id: Date.now().toString(), name, sets, notes });
+  if (editingExerciseId) {
+    const ex = split.exercises.find(e => e.id === editingExerciseId);
+    ex.name = name; ex.sets = sets; ex.notes = notes; ex.noWeight = noWeight;
+  } else {
+    split.exercises.push({ id: Date.now().toString(), name, sets, notes, noWeight });
+  }
   await dbPut('splits', split);
   await loadSplits();
   renderSplitDetail();
   closeModal('modal-exercise');
-  showToast('Exercise added');
+  showToast(editingExerciseId ? 'Exercise updated' : 'Exercise added');
 }
 async function deleteExercise(exerciseId) {
-  if (!confirm('Delete this exercise?')) return;
+  openExerciseSwipe = null;
   const split = splits.find(s => s.id === currentSplitId);
   split.exercises = (split.exercises||[]).filter(e => e.id !== exerciseId);
   await dbPut('splits', split);
@@ -1190,26 +1253,155 @@ async function deleteExercise(exerciseId) {
   showToast('Exercise deleted');
 }
 
+/* ---- Swipe & long-press gesture engine ---- */
+function closeSwipe(content) {
+  if (!content) return;
+  content.classList.add('snap');
+  content.style.transform = 'translateX(0px)';
+  content.dataset.x = 0;
+}
+let openSplitSwipe = null;
+let splitSwipeState = null;
+function initSplitsSwipe() {
+  document.getElementById('splits-list').addEventListener('pointerdown', e => {
+    const content = e.target.closest('.swipe-content');
+    if (!content || e.target.closest('button')) return;
+    const baseX = parseFloat(content.dataset.x || '0');
+    splitSwipeState = { content, startX: e.clientX, startY: e.clientY, baseX, dragging:false };
+    content.classList.remove('snap'); content.classList.add('no-transition');
+    document.addEventListener('pointermove', onSplitPointerMove);
+    document.addEventListener('pointerup', onSplitPointerUp);
+  });
+}
+function onSplitPointerMove(e) {
+  const s = splitSwipeState; if (!s) return;
+  const dx = e.clientX - s.startX, dy = e.clientY - s.startY;
+  if (!s.dragging) {
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { s.dragging = true; }
+    else if (Math.abs(dy) > 8) { splitSwipeState = null; document.removeEventListener('pointermove', onSplitPointerMove); document.removeEventListener('pointerup', onSplitPointerUp); return; }
+    else return;
+  }
+  e.preventDefault();
+  let x = Math.max(-76, Math.min(0, s.baseX + dx));
+  s.content.style.transform = `translateX(${x}px)`;
+  s.content.dataset.x = x;
+}
+function onSplitPointerUp() {
+  document.removeEventListener('pointermove', onSplitPointerMove);
+  document.removeEventListener('pointerup', onSplitPointerUp);
+  const s = splitSwipeState; if (!s) return;
+  s.content.classList.remove('no-transition'); s.content.classList.add('snap');
+  const x = parseFloat(s.content.dataset.x || '0');
+  if (s.dragging) {
+    if (x < -38) {
+      s.content.style.transform = 'translateX(-76px)'; s.content.dataset.x = -76;
+      if (openSplitSwipe && openSplitSwipe !== s.content) closeSwipe(openSplitSwipe);
+      openSplitSwipe = s.content;
+    } else {
+      s.content.style.transform = 'translateX(0px)'; s.content.dataset.x = 0;
+      if (openSplitSwipe === s.content) openSplitSwipe = null;
+    }
+  }
+  splitSwipeState = null;
+}
+
+let openExerciseSwipe = null;
+let exerciseGestureState = null;
+function initExercisesGestures() {
+  document.getElementById('exercises-list').addEventListener('pointerdown', e => {
+    if (e.target.closest('.check-circle') || e.target.closest('.weight-today-box') || e.target.closest('button')) return;
+    const content = e.target.closest('.exercise-swipe-content');
+    if (!content) return;
+    const wrap = content.closest('.exercise-swipe-wrap');
+    const baseX = parseFloat(content.dataset.x || '0');
+    exerciseGestureState = { content, wrap, startX:e.clientX, startY:e.clientY, baseX, mode:null,
+      longPressTimer: setTimeout(startExerciseDrag, 480) };
+    document.addEventListener('pointermove', onExercisePointerMove);
+    document.addEventListener('pointerup', onExercisePointerUp);
+  });
+}
+function startExerciseDrag() {
+  const s = exerciseGestureState; if (!s || s.mode) return;
+  s.mode = 'drag';
+  s.wrap.classList.add('dragging-wrap');
+  s.content.classList.add('dragging');
+  s.wrap.style.position = 'relative'; s.wrap.style.zIndex = 50;
+  s.dragStartClientY = s.startY;
+  if (navigator.vibrate) navigator.vibrate(10);
+}
+function onExercisePointerMove(e) {
+  const s = exerciseGestureState; if (!s) return;
+  const dx = e.clientX - s.startX, dy = e.clientY - s.startY;
+  if (!s.mode) {
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { clearTimeout(s.longPressTimer); s.mode = 'swipe'; }
+    else if (Math.abs(dy) > 8) { clearTimeout(s.longPressTimer); exerciseGestureState = null; document.removeEventListener('pointermove', onExercisePointerMove); document.removeEventListener('pointerup', onExercisePointerUp); return; }
+    else return;
+  }
+  if (s.mode === 'swipe') {
+    e.preventDefault();
+    let x = Math.max(-152, Math.min(0, s.baseX + dx));
+    s.content.style.transform = `translateX(${x}px)`;
+    s.content.dataset.x = x;
+  } else if (s.mode === 'drag') {
+    e.preventDefault();
+    const dyNow = e.clientY - s.dragStartClientY;
+    s.wrap.style.transform = `translateY(${dyNow}px)`;
+    const wraps = Array.from(document.querySelectorAll('#exercises-list .exercise-swipe-wrap'));
+    const idx = wraps.indexOf(s.wrap);
+    const next = wraps[idx+1], prev = wraps[idx-1];
+    if (next) {
+      const r = next.getBoundingClientRect();
+      if (e.clientY > r.top + r.height*0.5) { s.wrap.parentNode.insertBefore(next, s.wrap); s.wrap.style.transform='translateY(0px)'; s.dragStartClientY = e.clientY; }
+    } else if (prev) {
+      const r = prev.getBoundingClientRect();
+      if (e.clientY < r.top + r.height*0.5) { s.wrap.parentNode.insertBefore(s.wrap, prev); s.wrap.style.transform='translateY(0px)'; s.dragStartClientY = e.clientY; }
+    }
+  }
+}
+async function onExercisePointerUp() {
+  document.removeEventListener('pointermove', onExercisePointerMove);
+  document.removeEventListener('pointerup', onExercisePointerUp);
+  const s = exerciseGestureState; if (!s) return;
+  clearTimeout(s.longPressTimer);
+  if (s.mode === 'swipe') {
+    s.content.classList.add('snap');
+    const x = parseFloat(s.content.dataset.x || '0');
+    if (x < -76) {
+      s.content.style.transform = 'translateX(-152px)'; s.content.dataset.x = -152;
+      if (openExerciseSwipe && openExerciseSwipe !== s.content) closeSwipe(openExerciseSwipe);
+      openExerciseSwipe = s.content;
+    } else {
+      s.content.style.transform = 'translateX(0px)'; s.content.dataset.x = 0;
+      if (openExerciseSwipe === s.content) openExerciseSwipe = null;
+    }
+  } else if (s.mode === 'drag') {
+    s.wrap.classList.remove('dragging-wrap');
+    s.content.classList.remove('dragging');
+    s.wrap.style.transform = ''; s.wrap.style.position = ''; s.wrap.style.zIndex = '';
+    const orderedIds = Array.from(document.querySelectorAll('#exercises-list .exercise-swipe-wrap')).map(w => w.dataset.exerciseId);
+    const split = splits.find(sp => sp.id === currentSplitId);
+    split.exercises = orderedIds.map(id => split.exercises.find(e => e.id === id));
+    await dbPut('splits', split);
+    await loadSplits();
+    renderSplitDetail();
+  }
+  exerciseGestureState = null;
+}
+document.addEventListener('pointerdown', e => {
+  if (openSplitSwipe) {
+    const wrap = openSplitSwipe.closest('.swipe-wrap');
+    if (wrap && !wrap.contains(e.target)) { closeSwipe(openSplitSwipe); openSplitSwipe = null; }
+  }
+  if (openExerciseSwipe) {
+    const wrap = openExerciseSwipe.closest('.exercise-swipe-wrap');
+    if (wrap && !wrap.contains(e.target)) { closeSwipe(openExerciseSwipe); openExerciseSwipe = null; }
+  }
+});
+
 function openModal(id){document.getElementById(id).style.display='flex';document.body.style.overflow='hidden';}
 function closeModal(id){document.getElementById(id).style.display='none';document.body.style.overflow='';}
 function closeModalOnOverlay(e,id){if(e.target===document.getElementById(id))closeModal(id);}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
-
-const SUN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-const MOON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-function applyTheme(isDark) {
-  document.body.classList.toggle('dark-mode', isDark);
-  document.getElementById('theme-toggle-btn').innerHTML = isDark ? SUN_ICON : MOON_ICON;
-}
-async function toggleTheme() {
-  const isDark = !document.body.classList.contains('dark-mode');
-  applyTheme(isDark);
-  await dbPut('meta', { key:'theme', value: isDark ? 'dark' : 'light' });
-}
-async function loadTheme() {
-  const t = await dbGet('meta','theme');
-  applyTheme(t ? t.value === 'dark' : false);
-}
 
 async function init() {
   await initDB();
@@ -1218,8 +1410,9 @@ async function init() {
   await seedSplitsIfEmpty();
   await loadSplits();
   await loadWorkoutLogs();
-  await loadTheme();
   updateWorkoutDateDisplay();
+  initSplitsSwipe();
+  initExercisesGestures();
   renderDiary();
 }
 init();
